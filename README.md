@@ -8,7 +8,9 @@ Tableros Kanban para equipos: drag & drop, permisos por rol, comentarios con men
 
 ## Probarlo en un minuto
 
-No hace falta backend ni registro: el **modo demo** corre completo en el navegador.
+**[Abrir la demo](https://kanban-board-front-wheat.vercel.app)** y elegir **Probar la demo**. No hace falta backend ni registro: corre completa en el navegador, con datos de ejemplo.
+
+Para correrla en tu computadora:
 
 ```bash
 git clone https://github.com/maurolores92/kanban-board-front.git
