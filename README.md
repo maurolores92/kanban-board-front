@@ -96,4 +96,4 @@ Algunas decisiones:
 
 ## Créditos
 
-Hecho por [Mauricio Lores](https://github.com/maurolores92). El tema y el layout (`src/@core`) y las ilustraciones parten de la plantilla comercial [Vuexy](https://pixinvent.com/vuexy-react-nextjs-admin-template/), sujeta a su propia licencia.
+Hecho por [Mauricio Lores](https://github.com/maurolores92). El tema y el layout (`src/@core`) y las ilustraciones parten de la plantilla comercial [Vuexy](https://themeforest.net/item/vuexy-vuejs-html-laravel-admin-dashboard-template/23328599). La uso con una licencia comprada; la plantilla no es de mi autoría y conserva su propia licencia.
