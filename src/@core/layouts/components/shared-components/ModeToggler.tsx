@@ -30,8 +30,12 @@ const ModeToggler = (props: Props) => {
   }
 
   return (
-    <IconButton color='inherit' aria-haspopup='true' onClick={handleModeToggle}>
-      <Icon fontSize='1.625rem' icon={settings.mode === 'dark' ? 'tabler:sun' : 'tabler:moon-stars'} />
+    <IconButton
+      color='inherit'
+      aria-label={settings.mode === 'dark' ? 'Usar tema claro' : 'Usar tema oscuro'}
+      onClick={handleModeToggle}
+    >
+      <Icon icon={settings.mode === 'dark' ? 'tabler:sun' : 'tabler:moon-stars'} />
     </IconButton>
   )
 }

@@ -12,6 +12,7 @@ import { LayoutProps } from 'src/@core/layouts/types'
 
 // ** Custom Icon Import
 import Icon from 'src/@core/components/icon'
+import BrandLogo from 'src/components/BrandLogo'
 
 // ** Configs
 import themeConfig from 'src/configs/themeConfig'
@@ -93,7 +94,7 @@ const VerticalNavHeader = (props: Props) => {
         userNavMenuBranding(props)
       ) : (
         <LinkStyled href='/'>
-          <img src='/images/favicon.png' alt='Logo' width={34} height={34} style={{ objectFit: 'contain' }} />
+          <BrandLogo size={34} />
           <HeaderTitle variant='h4' sx={{ ...menuCollapsedStyles, ...(navCollapsed && !navHover ? {} : { ml: 2.5 }) }}>
             {themeConfig.templateName}
           </HeaderTitle>
@@ -104,6 +105,7 @@ const VerticalNavHeader = (props: Props) => {
         <IconButton
           disableRipple
           disableFocusRipple
+          aria-label='Cerrar menú'
           onClick={toggleNavVisibility}
           sx={{ p: 0, color: 'text.secondary', backgroundColor: 'transparent !important' }}
         >
@@ -113,6 +115,7 @@ const VerticalNavHeader = (props: Props) => {
         <IconButton
           disableRipple
           disableFocusRipple
+          aria-label={navCollapsed ? 'Fijar menú' : 'Contraer menú'}
           onClick={() => saveSettings({ ...settings, navCollapsed: !navCollapsed })}
           sx={{
             p: 0,

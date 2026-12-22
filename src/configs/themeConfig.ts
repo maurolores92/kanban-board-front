@@ -1,23 +1,8 @@
-/**
- * Config
- * -------------------------------------------------------------------------------------
- * ! IMPORTANT: Make sure you clear the browser local storage in order to see the config changes in the template.
- * ! To clear local storage, you may refer https://www.leadshook.com/help/how-to-clear-local-storage-in-google-chrome-browser/.
- */
-
 // ** MUI Imports
 import { Direction } from '@mui/material'
 
 // ** Types
-import {
-  Skin,
-  Mode,
-  AppBar,
-  Footer,
-  ContentWidth,
-  VerticalNavToggle,
-  HorizontalMenuToggle
-} from 'src/@core/layouts/types'
+import { Skin, Mode, AppBar, Footer, ContentWidth, VerticalNavToggle } from 'src/@core/layouts/types'
 
 type ThemeConfig = {
   skin: Skin
@@ -35,13 +20,10 @@ type ThemeConfig = {
   navSubItemIcon: string
   menuTextTruncate: boolean
   contentWidth: ContentWidth
-  disableCustomizer: boolean
   responsiveFontSizes: boolean
   collapsedNavigationSize: number
-  horizontalMenuAnimation: boolean
-  layout: 'vertical' | 'horizontal'
+  layout: 'vertical'
   verticalNavToggleType: VerticalNavToggle
-  horizontalMenuToggle: HorizontalMenuToggle
   afterVerticalNavMenuContentPosition: 'fixed' | 'static'
   beforeVerticalNavMenuContentPosition: 'fixed' | 'static'
   toastPosition: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
@@ -70,8 +52,6 @@ const themeConfig: ThemeConfig = {
   collapsedNavigationSize: 82 /* Number in px(Pixels) /*! Note: This is for Vertical navigation menu only */,
   afterVerticalNavMenuContentPosition: 'fixed' /* fixed | static */,
   beforeVerticalNavMenuContentPosition: 'fixed' /* fixed | static */,
-  horizontalMenuToggle: 'hover' /* click | hover /*! Note: This is for Horizontal navigation menu only */,
-  horizontalMenuAnimation: true /* true | false */,
 
   // ** AppBar Configs
   appBar: 'fixed' /* fixed | static | hidden /*! Note: hidden value will only work for Vertical Layout */,
@@ -80,7 +60,6 @@ const themeConfig: ThemeConfig = {
   // ** Other Configs
   responsiveFontSizes: false /* true | false */,
   disableRipple: false /* true | false */,
-  disableCustomizer: true /* true | false */,
   toastPosition: 'top-right' /* top-left | top-center | top-right | bottom-left | bottom-center | bottom-right */
 }
 

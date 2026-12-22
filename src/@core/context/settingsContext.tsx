@@ -50,7 +50,6 @@ export type SettingsContextValue = {
 
 interface SettingsProviderProps {
   children: ReactNode
-  pageSettings?: PageSpecificSettings | void
 }
 
 const initialSettings: Settings = {
@@ -67,7 +66,7 @@ const initialSettings: Settings = {
   contentWidth: themeConfig.contentWidth,
   toastPosition: themeConfig.toastPosition,
   verticalNavToggleType: themeConfig.verticalNavToggleType,
-  appBar: themeConfig.layout === 'horizontal' && themeConfig.appBar === 'hidden' ? 'fixed' : themeConfig.appBar
+  appBar: themeConfig.appBar
 }
 
 const staticSettings = {
@@ -116,33 +115,16 @@ export const SettingsContext = createContext<SettingsContextValue>({
   settings: initialSettings
 })
 
-export const SettingsProvider = ({ children, pageSettings }: SettingsProviderProps) => {
+export const SettingsProvider = ({ children }: SettingsProviderProps) => {
   // ** State
   const [settings, setSettings] = useState<Settings>({ ...initialSettings })
 
+  // La preferencia se lee después del primer render para que coincida con el HTML del servidor.
   useEffect(() => {
     const restoredSettings = restoreSettings()
-
-    if (restoredSettings) {
-      setSettings({ ...restoredSettings })
-    }
-    if (pageSettings) {
-      setSettings({ ...settings, ...pageSettings })
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageSettings])
-
-  useEffect(() => {
-    if (settings.layout === 'horizontal' && settings.mode === 'semi-dark') {
-      saveSettings({ ...settings, mode: 'light' })
-    }
-    if (settings.layout === 'horizontal' && settings.appBar === 'hidden') {
-      saveSettings({ ...settings, appBar: 'fixed' })
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settings.layout])
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (restoredSettings) setSettings(restoredSettings)
+  }, [])
 
   const saveSettings = (updatedSettings: Settings) => {
     storeSettings(updatedSettings)

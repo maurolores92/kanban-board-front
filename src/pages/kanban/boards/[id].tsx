@@ -1,12 +1,16 @@
-import KanbanBoardView from 'src/views/kanban/KanbanBoardView'
-import PermissionGuard from 'src/components/PermissionGuard'
+import { useRouter } from 'next/router'
+import type { AppPage } from 'src/types/page'
+import BoardView from 'src/views/board/BoardView'
 
-const KanbanBoardPage = () => {
-  return (
-    <PermissionGuard permission='view-boards'>
-      <KanbanBoardView />
-    </PermissionGuard>
-  )
+const BoardPage: AppPage = () => {
+  const { query } = useRouter()
+  const boardId = Number(query.id)
+
+  // La clave evita que filtros y diálogos pasen de un tablero a otro.
+  return <BoardView key={boardId} boardId={boardId} />
 }
 
-export default KanbanBoardPage
+BoardPage.permission = 'view-boards'
+BoardPage.title = 'Tablero'
+
+export default BoardPage

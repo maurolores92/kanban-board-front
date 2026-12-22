@@ -12,9 +12,6 @@ import { Settings } from 'src/@core/context/settingsContext'
 // ** Theme Config
 import themeConfig from 'src/configs/themeConfig'
 
-// ** Direction component for LTR or RTL
-import Direction from 'src/layouts/components/Direction'
-
 // ** Theme
 import themeOptions from './ThemeOptions'
 
@@ -40,11 +37,9 @@ const ThemeComponent = (props: Props) => {
 
   return (
     <ThemeProvider theme={theme}>
-      <Direction direction={settings.direction}>
-        <CssBaseline />
-        <GlobalStyles styles={() => GlobalStyling(theme) as any} />
-        {children}
-      </Direction>
+      <CssBaseline />
+      <GlobalStyles styles={() => GlobalStyling(theme) as any} />
+      {children}
     </ThemeProvider>
   )
 }

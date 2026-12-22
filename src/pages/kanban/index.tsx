@@ -1,12 +1,9 @@
-import KanbanBoardsView from 'src/views/kanban/KanbanBoardsView'
-import PermissionGuard from 'src/components/PermissionGuard'
+import type { AppPage } from 'src/types/page'
+import BoardsView from 'src/views/boards/BoardsView'
 
-const KanbanBoardsPage = () => {
-  return (
-    <PermissionGuard permission='view-boards'>
-      <KanbanBoardsView />
-    </PermissionGuard>
-  )
-}
+const BoardsPage: AppPage = () => <BoardsView />
 
-export default KanbanBoardsPage
+BoardsPage.permission = 'view-boards'
+BoardsPage.title = 'Tableros'
+
+export default BoardsPage
