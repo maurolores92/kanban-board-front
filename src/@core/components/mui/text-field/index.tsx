@@ -18,12 +18,12 @@ const TextFieldStyled = styled(TextField)<TextFieldProps>(({ theme }) => ({
   '& .MuiInputBase-root': {
     borderRadius: 8,
     backgroundColor: 'transparent !important',
-    border: `1px solid rgba(${theme.palette.customColors.main}, 0.2)`,
+    border: `1px solid rgba(${theme.palette.customColors.mainRgb}, 0.2)`,
     transition: theme.transitions.create(['border-color', 'box-shadow'], {
       duration: theme.transitions.duration.shorter
     }),
     '&:not(.Mui-focused):not(.Mui-disabled):not(.Mui-error):hover': {
-      borderColor: `rgba(${theme.palette.customColors.main}, 0.28)`
+      borderColor: `rgba(${theme.palette.customColors.mainRgb}, 0.28)`
     },
     '&:before, &:after': {
       display: 'none'
@@ -73,20 +73,18 @@ const TextFieldStyled = styled(TextField)<TextFieldProps>(({ theme }) => ({
     '&:not(textarea)': {
       padding: '15.5px 13px'
     },
-    '&:not(textarea).MuiInputBase-inputSizeSmall': {
-      padding: '7.5px 13px'
-    },
     '&:not(.MuiInputBase-readOnly):not([readonly])::placeholder': {
       transition: theme.transitions.create(['opacity', 'transform'], { duration: theme.transitions.duration.shorter })
-    },
-
-    // ** For Autocomplete
-    '&.MuiInputBase-inputAdornedStart:not(.MuiAutocomplete-input)': {
-      paddingLeft: 0
-    },
-    '&.MuiInputBase-inputAdornedEnd:not(.MuiAutocomplete-input)': {
-      paddingRight: 0
     }
+  },
+  '& .MuiInputBase-sizeSmall .MuiInputBase-input:not(textarea)': {
+    padding: '7.5px 13px'
+  },
+  '& .MuiInputBase-adornedStart .MuiInputBase-input:not(.MuiAutocomplete-input):not(textarea)': {
+    paddingLeft: 0
+  },
+  '& .MuiInputBase-adornedEnd .MuiInputBase-input:not(.MuiAutocomplete-input):not(textarea)': {
+    paddingRight: 0
   },
   '& .MuiFormHelperText-root': {
     lineHeight: 1.154,
@@ -144,20 +142,12 @@ const TextFieldStyled = styled(TextField)<TextFieldProps>(({ theme }) => ({
     '& textarea.MuiInputBase-inputSizeSmall:placeholder-shown': {
       overflowX: 'hidden'
     }
-  },
-
-  // ** For Date Picker
-  '& + .react-datepicker__close-icon': {
-    top: 11,
-    '&:after': {
-      fontSize: '1.6rem !important'
-    }
   }
 }))
 
 const CustomTextField = forwardRef((props: TextFieldProps, ref) => {
   // ** Props
-  const { size = 'small', InputLabelProps, ...rest } = props
+  const { size = 'small', slotProps, ...rest } = props
 
   return (
     <TextFieldStyled
@@ -165,9 +155,11 @@ const CustomTextField = forwardRef((props: TextFieldProps, ref) => {
       inputRef={ref}
       {...rest}
       variant='filled'
-      InputLabelProps={{ ...InputLabelProps, shrink: true }}
+      slotProps={{ ...slotProps, inputLabel: { ...slotProps?.inputLabel, shrink: true } }}
     />
   )
 })
+
+CustomTextField.displayName = 'CustomTextField'
 
 export default CustomTextField

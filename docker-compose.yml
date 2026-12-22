@@ -1,18 +1,10 @@
 services:
-  ventagoapp:
-    image: ai-tools-front
-    container_name: aitools
-    build: ./
-    restart: always
-    env_file: ./.env
+  kanban-front:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+    image: kanban-board-front
+    restart: unless-stopped
     ports:
-      - 5001:3000
-    stdin_open: true
-    tty: true
-    networks:
-      - aitools_network
-
-#Docker Networks
-networks:
-  aitools_network:
-    external: true
+      - '5001:3000'

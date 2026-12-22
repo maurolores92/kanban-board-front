@@ -110,7 +110,7 @@ const Button = () => {
         {
           props: { variant: 'tonal', color: 'primary' },
           style: ({ theme }: OwnerStateThemeType) => ({
-            color: theme.palette.primary.main,
+            color: theme.palette.mode === 'dark' ? '#A8A0F8' : theme.palette.primary.main,
             backgroundColor: hexToRGBA(theme.palette.primary.main, 0.16),
             '&:hover, &:active': { backgroundColor: hexToRGBA(theme.palette.primary.main, 0.24) }
           })

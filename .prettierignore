@@ -1,0 +1,7 @@
+.next
+node_modules
+package-lock.json
+playwright-report
+test-results
+src/configs/icons.json
+next-env.d.ts

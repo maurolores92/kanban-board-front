@@ -17,7 +17,6 @@ import { LayoutProps } from 'src/@core/layouts/types'
 
 // ** Components
 import AppBar from './components/vertical/appBar'
-import Customizer from 'src/@core/components/customizer'
 import Navigation from './components/vertical/navigation'
 import Footer from './components/shared-components/footer'
 import ScrollToTop from 'src/@core/components/scroll-to-top'
@@ -48,12 +47,12 @@ const ContentWrapper = styled('main')(({ theme }) => ({
 
 const VerticalLayout = (props: LayoutProps) => {
   // ** Props
-  const { hidden, settings, children, scrollToTop, footerProps, contentHeightFixed, verticalLayoutProps } = props
+  const { settings, children, scrollToTop, footerProps, contentHeightFixed, verticalLayoutProps } = props
 
   // ** Vars
   const { skin, navHidden, contentWidth } = settings
   const navigationBorderWidth = skin === 'bordered' ? 1 : 0
-  const { navigationSize, disableCustomizer, collapsedNavigationSize } = themeConfig
+  const { navigationSize, collapsedNavigationSize } = themeConfig
   const navWidth = navigationSize
   const collapsedNavWidth = collapsedNavigationSize
 
@@ -79,7 +78,6 @@ const VerticalLayout = (props: LayoutProps) => {
             navMenuBranding={verticalLayoutProps.navMenu.branding}
             menuLockedIcon={verticalLayoutProps.navMenu.lockedIcon}
             verticalNavItems={verticalLayoutProps.navMenu.navItems}
-            navMenuProps={verticalLayoutProps.navMenu.componentProps}
             menuUnlockedIcon={verticalLayoutProps.navMenu.unlockedIcon}
             afterNavMenuContent={verticalLayoutProps.navMenu.afterContent}
             beforeNavMenuContent={verticalLayoutProps.navMenu.beforeContent}
@@ -121,15 +119,12 @@ const VerticalLayout = (props: LayoutProps) => {
         </MainContentWrapper>
       </VerticalLayoutWrapper>
 
-      {/* Customizer */}
-      {disableCustomizer || hidden ? null : <Customizer />}
-
       {/* Scroll to top button */}
       {scrollToTop ? (
         scrollToTop(props)
       ) : (
         <ScrollToTop className='mui-fixed'>
-          <Fab color='primary' size='small' aria-label='scroll back to top'>
+          <Fab color='primary' size='small' aria-label='Volver arriba'>
             <Icon icon='tabler:arrow-up' />
           </Fab>
         </ScrollToTop>

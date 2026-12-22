@@ -1,6 +1,13 @@
 node_modules
-npm-debug.log
-Dockerfile
-.dockerignore
+.next
 .git
-.gitignore
+.github
+.env*
+!.env.example
+docs
+e2e
+tests
+playwright-report
+test-results
+Dockerfile
+docker-compose.yml

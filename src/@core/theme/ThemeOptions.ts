@@ -2,9 +2,6 @@
 import { deepmerge } from '@mui/utils'
 import { PaletteMode, ThemeOptions } from '@mui/material'
 
-// ** User Theme Options
-import UserThemeOptions from 'src/layouts/UserThemeOptions'
-
 // ** Type Import
 import { Settings } from 'src/@core/context/settingsContext'
 
@@ -20,29 +17,23 @@ const themeOptions = (settings: Settings, overrideMode: PaletteMode): ThemeOptio
   // ** Vars
   const { skin, mode, direction, themeColor } = settings
 
-  // ** Create New object before removing user component overrides and typography objects from userThemeOptions
-  const userThemeConfig: ThemeOptions = Object.assign({}, UserThemeOptions())
-
-  const mergedThemeConfig: ThemeOptions = deepmerge(
-    {
-      breakpoints: breakpoints(),
-      direction,
-      components: overrides(settings),
-      palette: palette(mode === 'semi-dark' ? overrideMode : mode, skin),
-      ...spacing,
-      shape: {
-        borderRadius: 6
-      },
-      mixins: {
-        toolbar: {
-          minHeight: 64
-        }
-      },
-      shadows: shadows(mode === 'semi-dark' ? overrideMode : mode),
-      typography
+  const mergedThemeConfig: ThemeOptions = {
+    breakpoints: breakpoints(),
+    direction,
+    components: overrides(settings),
+    palette: palette(mode === 'semi-dark' ? overrideMode : mode, skin),
+    ...spacing,
+    shape: {
+      borderRadius: 6
     },
-    userThemeConfig
-  )
+    mixins: {
+      toolbar: {
+        minHeight: 64
+      }
+    },
+    shadows: shadows(mode === 'semi-dark' ? overrideMode : mode),
+    typography
+  }
 
   return deepmerge(mergedThemeConfig, {
     palette: {

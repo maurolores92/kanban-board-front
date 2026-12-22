@@ -1,127 +1,77 @@
-import { useState, SyntheticEvent, Fragment } from 'react'
-import { useRouter } from 'next/router'
 import Box from '@mui/material/Box'
-import Menu from '@mui/material/Menu'
-import Badge from '@mui/material/Badge'
-import Avatar from '@mui/material/Avatar'
 import Divider from '@mui/material/Divider'
-import { styled } from '@mui/material/styles'
+import IconButton from '@mui/material/IconButton'
+import ListItemIcon from '@mui/material/ListItemIcon'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
-import MenuItem, { MenuItemProps } from '@mui/material/MenuItem'
+import { useQueryClient } from '@tanstack/react-query'
+import { useRouter } from 'next/router'
+import { useState } from 'react'
 import Icon from 'src/@core/components/icon'
-import { useAuth } from 'src/hooks/useAuth'
-import { Settings } from 'src/@core/context/settingsContext'
+import UserAvatar from 'src/components/UserAvatar'
+import { useAuth } from 'src/context/AuthContext'
+import { getFullName } from 'src/lib/people'
+import { isDemoSession } from 'src/lib/session'
 
-interface Props {
-  settings: Settings
-}
-
-const BadgeContentSpan = styled('span')(({ theme }) => ({
-  width: 8,
-  height: 8,
-  borderRadius: '50%',
-  backgroundColor: theme.palette.success.main,
-  boxShadow: `0 0 0 2px ${theme.palette.background.paper}`
-}))
-
-const MenuItemStyled = styled(MenuItem)<MenuItemProps>(({ theme }) => ({
-  '&:hover .MuiBox-root, &:hover .MuiBox-root svg': {
-    color: theme.palette.primary.main
-  }
-}))
-
-const UserDropdown = (props: Props) => {
-  const { settings } = props
-  const [anchorEl, setAnchorEl] = useState<Element | null>(null)
-  const router = useRouter()
+const UserDropdown = () => {
   const { logout, user } = useAuth()
-  const { direction } = settings
+  const router = useRouter()
+  const queryClient = useQueryClient()
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+  if (!user) return null
 
-  const handleDropdownOpen = (event: SyntheticEvent) => {
-    setAnchorEl(event.currentTarget)
-  }
-
-  const handleDropdownClose = (url?: string) => {
-    if (url) {
-      router.push(url)
-    }
+  const restartDemo = async () => {
+    const { resetDatabase } = await import('src/demo/database')
+    resetDatabase()
     setAnchorEl(null)
-  }
-
-  const styles = {
-    px: 4,
-    py: 1.75,
-    width: '100%',
-    display: 'flex',
-    alignItems: 'center',
-    color: 'text.primary',
-    textDecoration: 'none',
-    '& svg': {
-      mr: 2.5,
-      fontSize: '1.5rem',
-      color: 'text.secondary'
-    }
-  }
-
-  const handleLogout = () => {
-    logout()
-    handleDropdownClose()
+    // El tablero abierto puede no existir en los datos originales.
+    await router.push('/kanban')
+    await queryClient.resetQueries()
   }
 
   return (
-    <Fragment>
-      <Badge
-        overlap='circular'
-        onClick={handleDropdownOpen}
-        sx={{ ml: 2, cursor: 'pointer' }}
-        badgeContent={<BadgeContentSpan />}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right'
-        }}
+    <>
+      <IconButton
+        aria-label='Abrir menú de usuario'
+        aria-haspopup='true'
+        aria-expanded={Boolean(anchorEl)}
+        onClick={event => setAnchorEl(event.currentTarget)}
+        sx={{ ml: 1, p: 0.5 }}
       >
-        <Avatar
-          alt={user ? `${user.name} ${user.lastName}` : 'User'}
-          src='/images/avatars/1.png'
-          onClick={handleDropdownOpen}
-          sx={{ width: 38, height: 38 }}
-        />
-      </Badge>
+        <UserAvatar user={user} size={36} />
+      </IconButton>
       <Menu
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
-        onClose={() => handleDropdownClose()}
-        sx={{ '& .MuiMenu-paper': { width: 230, mt: 4.75 } }}
-        anchorOrigin={{ vertical: 'bottom', horizontal: direction === 'ltr' ? 'right' : 'left' }}
-        transformOrigin={{ vertical: 'top', horizontal: direction === 'ltr' ? 'right' : 'left' }}
+        onClose={() => setAnchorEl(null)}
+        slotProps={{ paper: { sx: { minWidth: 230, mt: 3 } } }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
-        <Box sx={{ py: 1.75, px: 6 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <Badge
-              overlap='circular'
-              badgeContent={<BadgeContentSpan />}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'right'
-              }}
-            >
-              <Avatar alt={user ? `${user.name} ${user.lastName}` : 'User'} src='/images/avatars/1.png' sx={{ width: '2.5rem', height: '2.5rem' }} />
-            </Badge>
-            <Box sx={{ display: 'flex', ml: 2.5, alignItems: 'flex-start', flexDirection: 'column' }}>
-              <Typography sx={{ fontWeight: 500 }}>{user ? `${user.name} ${user.lastName}` : 'admin'}</Typography>
-              <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>{user?.role || 'User'}</Typography>
-            </Box>
-          </Box>
+        <Box component='li' sx={{ px: 5, py: 2 }}>
+          <Typography sx={{ fontWeight: 600 }}>{getFullName(user)}</Typography>
+          <Typography variant='body2' sx={{ color: 'text.secondary' }}>
+            {user.email}
+          </Typography>
         </Box>
-        <Divider sx={{ my: theme => `${theme.spacing(2)} !important` }} />
-        <MenuItemStyled sx={{ p: 0 }} onClick={handleLogout}>
-          <Box sx={styles}>
+        <Divider component='li' sx={{ my: 2 }} />
+        {isDemoSession() && (
+          <MenuItem onClick={restartDemo}>
+            <ListItemIcon>
+              <Icon icon='tabler:refresh' />
+            </ListItemIcon>
+            Reiniciar la demo
+          </MenuItem>
+        )}
+        <MenuItem onClick={logout}>
+          <ListItemIcon>
             <Icon icon='tabler:logout' />
-            Sign Out
-          </Box>
-        </MenuItemStyled>
+          </ListItemIcon>
+          Cerrar sesión
+        </MenuItem>
       </Menu>
-    </Fragment>
+    </>
   )
 }
 

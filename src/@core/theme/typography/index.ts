@@ -1,6 +1,6 @@
 const typography = {
   fontFamily: [
-    'Public Sans',
+    '"Public Sans Variable"',
     'sans-serif',
     '-apple-system',
     'BlinkMacSystemFont',

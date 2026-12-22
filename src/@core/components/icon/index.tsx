@@ -1,8 +1,8 @@
-// ** Icon Imports
-import { Icon, IconProps } from '@iconify/react'
+import { addCollection, Icon as IconifyIcon, type IconProps } from '@iconify/react'
+import icons from 'src/configs/icons.json'
 
-const IconifyIcon = ({ icon, ...rest }: IconProps) => {
-  return <Icon icon={icon} fontSize='1.375rem' {...rest} />
-}
+addCollection(icons)
 
-export default IconifyIcon
+const Icon = (props: IconProps) => <IconifyIcon ssr fontSize='1.375rem' {...props} />
+
+export default Icon

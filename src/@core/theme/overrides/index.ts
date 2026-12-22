@@ -36,11 +36,9 @@ import MuiPopover from './popover'
 import MuiTooltip from './tooltip'
 import MuiCheckbox from './checkbox'
 import MuiBackdrop from './backdrop'
-import MuiDataGrid from './dataGrid'
 import MuiProgress from './progress'
 import MuiSnackbar from './snackbar'
 import MuiSwitches from './switches'
-import MuiTimeline from './timeline'
 import MuiAccordion from './accordion'
 import MuiPagination from './pagination'
 import MuiTypography from './typography'
@@ -72,11 +70,9 @@ const Overrides = (settings: Settings) => {
   const dialog = MuiDialog(skin)
   const checkbox = MuiCheckbox()
   const backdrop = MuiBackdrop()
-  const dataGrid = MuiDataGrid()
   const progress = MuiProgress()
   const drawer = MuiDrawer(skin)
   const switches = MuiSwitches()
-  const timeline = MuiTimeline()
   const popover = MuiPopover(skin)
   const accordion = MuiAccordion()
   const pagination = MuiPagination()
@@ -108,12 +104,10 @@ const Overrides = (settings: Settings) => {
     checkbox,
     backdrop,
     MuiBadge,
-    dataGrid,
     MuiPaper,
     progress,
     snackbar,
     switches,
-    timeline,
     accordion,
     MuiSelect,
     fabButton,

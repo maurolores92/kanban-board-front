@@ -16,7 +16,6 @@ interface Props {
   children: LayoutProps['children']
   setNavHover: (values: boolean) => void
   setNavVisible: (value: boolean) => void
-  navMenuProps: LayoutProps['verticalLayoutProps']['navMenu']['componentProps']
 }
 
 const SwipeableDrawer = styled(MuiSwipeableDrawer)<SwipeableDrawerProps>({
@@ -47,7 +46,6 @@ const Drawer = (props: Props) => {
     settings,
     navVisible,
     setNavHover,
-    navMenuProps,
     setNavVisible,
     collapsedNavWidth,
     navigationBorderWidth
@@ -62,10 +60,7 @@ const Drawer = (props: Props) => {
   const MobileDrawerProps = {
     open: navVisible,
     onOpen: () => setNavVisible(true),
-    onClose: () => setNavVisible(false),
-    ModalProps: {
-      keepMounted: true // Better open performance on mobile.
-    }
+    onClose: () => setNavVisible(false)
   }
 
   // Drawer Props for Laptop & Desktop screens
@@ -87,39 +82,24 @@ const Drawer = (props: Props) => {
     }
   }
 
-  let userNavMenuStyle = {}
-  let userNavMenuPaperStyle = {}
-  if (navMenuProps && navMenuProps.sx) {
-    userNavMenuStyle = navMenuProps.sx
-  }
-  if (navMenuProps && navMenuProps.PaperProps && navMenuProps.PaperProps.sx) {
-    userNavMenuPaperStyle = navMenuProps.PaperProps.sx
-  }
-  const userNavMenuProps = Object.assign({}, navMenuProps)
-  delete userNavMenuProps.sx
-  delete userNavMenuProps.PaperProps
-
   return (
     <SwipeableDrawer
       className='layout-vertical-nav'
       variant={hidden ? 'temporary' : 'permanent'}
       {...(hidden ? { ...MobileDrawerProps } : { ...DesktopDrawerProps })}
-      PaperProps={{
-        sx: {
-          backgroundColor: 'background.paper',
-          ...(!hidden && skin !== 'bordered' && { boxShadow: 2 }),
-          width: navCollapsed && !navHover ? collapsedNavWidth : navWidth,
-          borderRight: theme =>
-            navigationBorderWidth === 0 ? 0 : `${navigationBorderWidth}px solid ${theme.palette.divider}`,
-          ...userNavMenuPaperStyle
-        },
-        ...navMenuProps?.PaperProps
+      slotProps={{
+        root: { keepMounted: true },
+        paper: {
+          sx: {
+            backgroundColor: 'background.paper',
+            ...(!hidden && skin !== 'bordered' && { boxShadow: 2 }),
+            width: navCollapsed && !navHover ? collapsedNavWidth : navWidth,
+            borderRight: theme =>
+              navigationBorderWidth === 0 ? 0 : `${navigationBorderWidth}px solid ${theme.palette.divider}`
+          }
+        }
       }}
-      sx={{
-        width: navCollapsed ? collapsedNavWidth : navWidth,
-        ...userNavMenuStyle
-      }}
-      {...userNavMenuProps}
+      sx={{ width: navCollapsed ? collapsedNavWidth : navWidth }}
     >
       {children}
     </SwipeableDrawer>

@@ -1,148 +1,97 @@
-# AI Kanban Frontend
+# Kanban Board
 
-Frontend de una plataforma Kanban inteligente y multi-tenant desarrollada con Next.js, enfocada en la gestión visual de proyectos, automatización de flujos de trabajo y generación asistida por Inteligencia Artificial.
+[![CI](https://github.com/maurolores92/kanban-board-front/actions/workflows/ci.yml/badge.svg)](https://github.com/maurolores92/kanban-board-front/actions/workflows/ci.yml)
 
-La aplicación incluye un sistema avanzado de gestión de tareas con Drag & Drop, dashboards analíticos, autenticación basada en roles (RBAC) y funcionalidades preparadas para tiempo real mediante WebSockets.
+Tableros Kanban para equipos: drag & drop, permisos por rol, comentarios con menciones, notificaciones en tiempo real y generación de tareas con IA.
 
----
+![Tablero Kanban en modo oscuro](docs/tablero-oscuro.png)
 
-## ✨ Características Principales
+## Probarlo en un minuto
 
-### 🧠 Inteligencia Artificial Integrada
-- Generación automática de tableros Kanban mediante IA
-- Creación inteligente de tareas y estados
-- Automatización de workflows
-- Integración con Groq API
-
-### 📋 Sistema Kanban Avanzado
-- Gestión de tableros, columnas y tareas
-- Funcionalidad Drag & Drop fluida
-- Reordenamiento dinámico de columnas y tareas
-- Arquitectura multi-tenant
-
-### 🔐 Gestión de Usuarios y Permisos (RBAC)
-- Sistema de Roles y Permisos dinámicos
-- Renderizado condicional basado en permisos
-- Integración con CASL
-- Seguridad en frontend basada en abilities
-
-### 📊 Dashboard Analítico
-- Visualización de métricas y estadísticas
-- Gráficos interactivos
-- Panel administrativo
-- Seguimiento visual de proyectos
-
-### ⚡ Tiempo Real y Automatización
-- Preparado para WebSockets
-- Actualizaciones en tiempo real
-- Integración con Socket.io-client
-
----
-
-## 🛠️ Stack Tecnológico
-
-### Core
-- Next.js 13
-- React 18
-- TypeScript
-
-### UI & Componentes
-- Material UI (MUI v5)
-- Iconify
-- React Hot Toast
-
-### Formularios y Validación
-- React Hook Form
-- Yup
-
-### Estado Global y API
-- Redux Toolkit
-- Axios
-
-### Drag & Drop
-- dnd-kit
-  - @dnd-kit/core
-  - @dnd-kit/sortable
-
-### Gráficos y Visualización
-- ApexCharts
-- Recharts
-- Chart.js
-
-### Tiempo Real
-- Socket.io-client
-
-### Extras
-- FullCalendar
-- React Draft Wysiwyg
-
----
-
-## 🚀 Instalación
-
-### Clonar el repositorio
+No hace falta backend ni registro: el **modo demo** corre completo en el navegador.
 
 ```bash
 git clone https://github.com/maurolores92/kanban-board-front.git
-```
-
-### Instalar dependencias
-
-```bash
+cd kanban-board-front
 npm install
-```
-
----
-
-## ⚙️ Variables de entorno
-
-Crear un archivo `.env.local`:
-
-```env
-NEXT_PUBLIC_API_URL=your_backend_url
-NEXT_PUBLIC_GROQ_API_KEY=your_groq_api_key
-```
-
----
-
-## ▶️ Ejecutar el proyecto
-
-```bash
 npm run dev
 ```
 
----
+Abrí <http://localhost:3000> y elegí **Probar la demo**.
 
-## 🧠 Arquitectura del Proyecto
+## Qué se puede hacer
 
-El frontend está construido bajo una arquitectura modular escalable utilizando:
+- **Mover tareas y columnas** con mouse, pantalla táctil o teclado. El cambio se ve al instante y, si la API falla, el tablero vuelve a su estado anterior.
+- **Trabajar en equipo**: los cambios de otras personas aparecen en el tablero sin recargar.
+- **Organizar el trabajo** con prioridades, vencimientos y filtros, y ver el avance de cada tablero en el panel.
+- **Conversar en cada tarea** con respuestas y menciones (`@José`), que generan notificaciones.
+- **Generar tableros, columnas y tareas con IA** y elegir cuáles crear.
+- **Definir qué puede hacer cada rol**, permiso por permiso.
+- **Tema claro y oscuro**, y diseño adaptado a móvil.
 
-- Separación por módulos
-- Gestión global de estado
-- Sistema RBAC desacoplado
-- Comunicación REST + WebSockets
-- Componentes reutilizables
-- Renderizado condicional basado en permisos
+| Panel                                                  | Detalle de una tarea                     |
+| ------------------------------------------------------ | ---------------------------------------- |
+| ![Panel con el avance de los tableros](docs/panel.png) | ![Tarea con comentarios](docs/tarea.png) |
 
----
+| Tema claro                                       | Móvil                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------- |
+| ![Tablero en modo claro](docs/tablero-claro.png) | <img src="docs/movil.png" alt="Tablero en un teléfono" width="240"> |
 
-## 📌 Funcionalidades Futuras
+## Tecnologías
 
-- Colaboración en tiempo real
-- Notificaciones push
-- Automatizaciones avanzadas
-- Integración con calendarios externos
-- Sistema de comentarios y actividad
-- Exportación de reportes
+Next.js 16 · React 19 · TypeScript · MUI 9 · TanStack Query · dnd-kit · React Hook Form · Zod · Socket.IO · Vitest · Playwright
 
----
+## Conectarlo al backend
 
-## 👨‍💻 Autor
+La API está en [kanban-board-back](https://github.com/maurolores92/kanban-board-back) (NestJS + PostgreSQL) y se levanta sin instalar una base de datos.
 
-Desarrollado por Mauricio Lores
+```bash
+cp .env.example .env.local
+```
 
----
+| Variable              | Descripción                                                                    |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL` | URL de la API con el prefijo `/api`. Vacía, la app funciona solo en modo demo. |
 
-## 📄 Licencia
+Con Docker, la variable se define al construir la imagen:
 
-Este proyecto está licenciado bajo la licencia MIT.
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:5002/api docker compose up --build
+```
+
+## Cómo está organizado
+
+```
+src/
+├── @core/        Base de la plantilla: tema y layout
+├── components/   Piezas reutilizables (diálogos, tablas, guards)
+├── demo/         API simulada en el navegador
+├── lib/          Lógica pura, sin React ni red
+├── queries/      Consultas y caché
+├── services/     Llamadas HTTP
+├── views/        Pantallas, agrupadas por función
+└── pages/        Rutas
+```
+
+Algunas decisiones:
+
+- **La lógica del tablero es pura** ([`src/lib/board.ts`](src/lib/board.ts)): mover, reordenar y filtrar son funciones sin efectos, probadas por separado.
+- **Colisiones por columna** ([`src/views/board/dnd.ts`](src/views/board/dnd.ts)): primero se resuelve la columna bajo el puntero y después la tarea más cercana, así soltar en una columna vacía es predecible.
+- **La demo es un adaptador de axios** ([`src/demo/adapter.ts`](src/demo/adapter.ts)): responde a las mismas rutas que el backend, y el resto de la app no sabe que existe. Los tests e2e reutilizan esa misma API.
+- **La tarea abierta vive en la URL**, para compartirla o llegar desde una notificación.
+
+## Scripts
+
+| Comando                              | Qué hace                                        |
+| ------------------------------------ | ----------------------------------------------- |
+| `npm run dev`                        | Servidor de desarrollo                          |
+| `npm run build` / `npm start`        | Compilar y servir en producción                 |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript                             |
+| `npm test`                           | Tests unitarios                                 |
+| `npm run test:e2e`                   | Tests de punta a punta, incluido el drag & drop |
+| `npm run build:icons`                | Actualiza los íconos después de usar uno nuevo  |
+| `npm run screenshots`                | Regenera las capturas de este README            |
+
+## Créditos
+
+Hecho por [Mauricio Lores](https://github.com/maurolores92). El tema y el layout (`src/@core`) y las ilustraciones parten de la plantilla comercial [Vuexy](https://pixinvent.com/vuexy-react-nextjs-admin-template/), sujeta a su propia licencia.
